@@ -47,6 +47,7 @@ app.use(session({
 // Make the logged-in user available to all pages
 app.use(function(req, res, next) {
     res.locals.currentUser = req.session.user || null;
+    res.locals.currentPath = req.path;
     next();
 });
 app.use('/', indexRouter);
